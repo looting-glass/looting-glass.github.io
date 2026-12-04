@@ -102,6 +102,8 @@ h3.sub { font-size: 19px; margin: 36px 0 10px; }
 .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
 .shots-wide { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 28px; margin-top: 48px; }
 .shots-wide img { flex: 0 1 auto; width: auto; max-height: 300px; }
+/* The overlay is a tall, narrow window: at the row's height it would be a sliver. */
+.shots-wide img.tall { max-height: 640px; }
 
 .features {
   list-style: none; padding: 0; margin: 0;
