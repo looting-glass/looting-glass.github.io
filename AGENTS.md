@@ -42,6 +42,13 @@ the same list. Don't write user-guide content into `index.html`; change the page
 repo and start a Pages run. After a run, check that `/docs/` lists every page and that the deploy
 log has no "warning:" lines about links.
 
+## Not GGG
+
+GGG's [developer guidelines](https://www.pathofexile.com/developer/docs#guidelines) ask fan
+tools not to look official. Every page keeps its footer notice that Looting Glass is fan-made
+and "not affiliated with or endorsed by Grinding Gear Games", and the site uses no GGG or game
+logos, and no ads or paid offers. The app repos' `AGENTS.md` (*GGG's rules*) has the rest.
+
 ## Looks
 
 Colours come from the app's KDE look (top of `style.css`); keep to them, with the purple accent
