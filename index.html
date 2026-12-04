@@ -5,29 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Looting Glass</title>
 <meta name="description" content="Price check Path of Exile 1 and 2 items with a native overlay for Linux and Windows, or from your phone with the Android app.">
-<meta property="og:title" content="Looting Glass">
-<meta property="og:description" content="Price check Path of Exile 1 and 2 items, on your PC or from your phone.">
-<meta property="og:image" content="img/desktop/poe1-rare.png">
 <meta name="google-site-verification" content="9W9uM-lgpOQ_Mo79iFN2tYy_l5-cthXuqKm68CfQX7o" />
-<!-- Open Graph / Discord / Reddit Link Previews -->
+<!-- Link previews (Discord, Reddit, …): absolute URLs, since they're read off-site. -->
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://github.io">
-<meta property="og:title" content="Looting Glass – Native Wayland Price Checker for PoE 1 &amp; 2">
-<meta property="og:description" content="Hover an item in Path of Exile 1 or 2 and press Ctrl+D for live trade listings and poe.ninja prices. Built with Rust and Qt 6—no Electron, no X11 hacks.">
+<meta property="og:url" content="https://looting-glass.github.io/">
+<meta property="og:title" content="Looting Glass: Path of Exile price checker for Linux and Windows">
+<meta property="og:description" content="Hover an item in Path of Exile 1 or 2 and press Ctrl+D for live trade listings and poe.ninja prices, in a light native app. Or check from your phone with the Android app.">
+<meta property="og:image" content="https://looting-glass.github.io/img/desktop/poe2-rare.png">
 
-<!-- Structured Data (SoftwareApplication) for Google Rich Results -->
+<!-- Structured data for search engines. No version: it would go stale between releases. -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": "Looting Glass",
-  "operatingSystem": "Linux (Wayland), Windows, Android",
+  "operatingSystem": "Linux, Windows, Android",
   "applicationCategory": "GameApplication",
-  "license": "https://gnu.org",
-  "url": "https://github.io",
-  "downloadUrl": "https://github.com",
-  "softwareVersion": "0.9.2",
-  "description": "Native Rust and Qt 6 price checker overlay for Path of Exile 1 and Path of Exile 2 on Wayland and Windows."
+  "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+  "url": "https://looting-glass.github.io/",
+  "downloadUrl": "https://github.com/looting-glass/desktop/releases/latest",
+  "description": "Price checker for Path of Exile 1 and 2: live trade listings and poe.ninja prices in a native overlay on Linux and Windows."
 }
 </script>
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
@@ -41,6 +38,7 @@
   <a class="brand" href="#top"><img src="img/icon.svg" alt="" width="28" height="28"> Looting Glass</a>
   <nav class="menu" aria-label="Sections">
     <a href="#features">Features</a>
+    <a href="#light">Footprint</a>
     <a href="#install">Install</a>
     <a href="docs/">Docs</a>
     <a href="#changelog">Changelog</a>
@@ -68,47 +66,117 @@
   <p class="fine">KDE Plasma on Wayland is the tested platform. Windows and Hyprland are experimental.</p>
 </section>
 
-<div class="shots-pair">
-  <figure class="group">
-    <figcaption>Path of Exile</figcaption>
-    <div class="shots">
-      <img src="img/desktop/poe1-rare.png" alt="PoE 1 rare boots with editable stat filters and trade listings" width="376" height="888">
-      <img src="img/desktop/poe1-currency.png" alt="PoE 1 Divine Orb with its poe.ninja value" width="376" height="556">
-    </div>
-  </figure>
-  <figure class="group">
-    <figcaption>Path of Exile 2</figcaption>
-    <div class="shots">
-      <img src="img/desktop/poe2-rare.png" alt="PoE 2 rare item with editable stat filters and trade listings" width="376" height="876">
-      <img src="img/desktop/poe2-currency.png" alt="PoE 2 currency with its poe.ninja value" width="376" height="556">
-    </div>
-  </figure>
-</div>
+<ul class="stats proof" aria-label="At a glance">
+  <li><strong>39 MB</strong><span>of its own memory while it waits in the tray</span></li>
+  <li><strong>9 ms</strong><span>from the copied item to the overlay on your screen</span></li>
+  <li><strong>Linux + Windows</strong><span>a native app on both, not a web page in a box</span></li>
+  <li><strong>PoE 1 + 2</strong><span>one app, each game with its own league</span></li>
+</ul>
+<p class="proof-note">Measured on Linux (KDE Plasma) while 0.11 was built. <a href="#light">How, and the Windows numbers</a></p>
 
 <section id="features" class="block">
   <h2>Features</h2>
-  <ul class="features">
-    <li><h3>Any item</h3><p>Uniques by name, rares and magic items by their mods, plus gems, currency, fragments, divination cards and more.</p></li>
-    <li><h3>Editable filters</h3><p>Click a mod's row to include it or leave it out. Its min and max start at a range around your roll, 20% either way, and the search re-runs as you edit.</p></li>
-    <li><h3>poe.ninja prices</h3><p>Currency, fragments, essences, scarabs, runes, omens and other stackables, with the 7-day trend and the value of the whole stack.</p></li>
-    <li><h3>Fair comparisons</h3><p>Armour, evasion, energy shield and physical DPS are compared at 20% quality, like the trade site. Weapons get DPS, attack speed and crit filters.</p></li>
-    <li><h3>Both games, one app</h3><p>Switch game from the tray, the settings or a hotkey. Each game remembers its own league.</p></li>
-    <li><h3>A proper overlay</h3><p>On the game's screen, always on top. Drag the ⠿ handle to move it, its edges to resize it, and pin it to keep it open.</p></li>
-    <li><h3>Results at a glance</h3><p>Price, item level, listing age and seller, an online/any toggle, and one click to the full search on pathofexile.com.</p></li>
-    <li><h3>Mod tiers</h3><p>With advanced item text (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>C</kbd>) every mod shows its tier and roll range, like "T2 · 50–59", with top-tier rolls highlighted.</p></li>
-    <li><h3>Currency window</h3><p>Price currency you can't hover: pick what you have and what you want, with icons and prices, and see what your amount trades for. When going through one other currency gets you more, that route is shown on top. Pin the trades you check often.</p></li>
-    <li><h3>Bulk exchange</h3><p>Next to the poe.ninja average, the cheapest offers on the trade site's bulk exchange right now, with stock and the price per unit.</p></li>
-    <li><h3>Map check <span class="tag tag-poc">PoE 1</span></h3><p>Price-checking a map also lists its mods and colours the ones you marked as deadly or annoying, so you know before you run it.</p></li>
-    <li><h3>Manual check</h3><p>Paste item text from a friend or a forum post into a native window and check it without the hotkey.</p></li>
-    <li><h3>Themes</h3><p>Your desktop's colours, a built-in theme in light or dark, or your own from three colours. Share a theme with a short code, or paste someone else's.</p></li>
-  </ul>
-  <div class="shots-wide">
-    <img src="img/desktop/settings-game.png" alt="Settings: game and league per game" width="760" height="440" loading="lazy">
-    <img src="img/desktop/settings-custom-theme.png" alt="Settings: a custom theme in orange and teal, with its colour fields and theme code" width="760" height="440" loading="lazy">
-    <img src="img/desktop/currency-window.png" alt="Currency window: 300 exalted into divine, with a better route through an uncut support gem" width="700" height="520" loading="lazy">
-    <img src="img/desktop/manual-check.png" alt="Manual price check window with pasted item text" width="760" height="440" loading="lazy">
-    <img class="tall" src="img/desktop/map-check.png" alt="Map check: a map's mods with deadly and annoying ones marked" width="380" height="1168" loading="lazy">
+
+  <article class="feature">
+    <div class="feature-text">
+      <h3>Price check, right on the game</h3>
+      <p>Hover an item in Path of Exile 1 or 2, press <kbd>Ctrl</kbd>+<kbd>D</kbd>, and live listings from the official trade site appear on top of the game.</p>
+      <ul>
+        <li><strong>Click a mod's row</strong> to include it or leave it out. Min and max start at a range around your roll, and the search re-runs as you edit.</li>
+        <li><strong>Mod tiers</strong> like "T2 · 50–59" with advanced item text, top rolls highlighted.</li>
+        <li><strong>Fair comparisons:</strong> armour, evasion, energy shield and physical DPS at 20% quality, like the trade site.</li>
+        <li><strong>Results at a glance:</strong> price, item level, listing age and seller, and one click to the full search.</li>
+      </ul>
+    </div>
+    <div class="shots tall">
+      <img src="img/desktop/poe2-rare.png" alt="A rare ring in Path of Exile 2 with clickable stat filters, ranges around each roll and trade listings" width="376" height="1156">
+    </div>
+  </article>
+
+  <article class="feature">
+    <div class="feature-text">
+      <h3>Currency window <span class="tag tag-new">New in 0.11</span></h3>
+      <p>Price currency you can't hover. Pick what you have and what you want, and see what your amount trades for, from the last hour of trades on the in-game Currency Exchange.</p>
+      <ul>
+        <li><strong>A better route</strong> through one other currency is shown on top when it gets you at least 2% more.</li>
+        <li><strong>Pinned trades</strong> stay in the sidebar for the trades you check often.</li>
+        <li>Open it with <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd> or a click on the tray icon.</li>
+      </ul>
+    </div>
+    <div class="shots">
+      <img src="img/desktop/currency-window.png" alt="Currency window: 300 exalted into divine, with a better route through an uncut support gem" width="700" height="520" loading="lazy">
+    </div>
+  </article>
+
+  <article class="feature">
+    <div class="feature-text">
+      <h3>Prices for everything that stacks</h3>
+      <p>Currency, fragments, essences, scarabs, runes, omens and more get their poe.ninja price, the 7-day trend and the value of the whole stack.</p>
+      <ul>
+        <li><strong>Bulk exchange:</strong> next to the average, the cheapest offers on the trade site right now, with stock and the price per unit.</li>
+      </ul>
+    </div>
+    <div class="shots tall">
+      <img src="img/desktop/poe1-currency.png" alt="Divine Orb with its poe.ninja value, bulk exchange offers and trade listings" width="376" height="752" loading="lazy">
+    </div>
+  </article>
+
+  <article class="feature">
+    <div class="feature-text">
+      <h3>Map check <span class="tag tag-poc">PoE 1</span></h3>
+      <p>Price-checking a map also lists its mods and colours the ones you marked as deadly or annoying, so you know before you run it. Your marks are kept for the next map.</p>
+    </div>
+    <div class="shots tall">
+      <img src="img/desktop/map-check.png" alt="Map check: a map's mods with deadly and annoying ones marked" width="380" height="1168" loading="lazy">
+    </div>
+  </article>
+
+  <article class="feature">
+    <div class="feature-text">
+      <h3>Make it yours</h3>
+      <p>Your desktop's own colours, a built-in theme in light or dark, or your own from three colours. Share a theme with a short code, or paste someone else's.</p>
+    </div>
+    <div class="shots">
+      <img src="img/desktop/settings-custom-theme.png" alt="Settings: a custom theme in orange and teal, with its colour fields and theme code" width="760" height="440" loading="lazy">
+    </div>
+  </article>
+
+  <article class="feature">
+    <div class="feature-text">
+      <h3>Manual check</h3>
+      <p>Paste item text from a friend or a forum post into a window of its own and check it without the hotkey.</p>
+    </div>
+    <div class="shots">
+      <img src="img/desktop/manual-check.png" alt="Manual price check window with pasted item text" width="760" height="440" loading="lazy">
+    </div>
+  </article>
+
+  <div class="more">
+    <h3>And more</h3>
+    <ul class="features">
+      <li><h4>Both games, one app</h4><p>Switch game from the tray, the settings or a hotkey. Each game remembers its own league.</p></li>
+      <li><h4>An overlay that stays put</h4><p>Always on top of the game. Drag it where you like, resize it, and pin it to keep it open.</p></li>
+      <li><h4>Item info</h4><p>One shortcut opens the hovered item on poedb or the wiki.</p></li>
+      <li><h4>Shortcuts your way</h4><p>On KDE and Windows you set them right in the settings; on other desktops you bind them in the desktop's own config.</p></li>
+      <li><h4>Updates</h4><p>It tells you when a new version is out, and on Windows and with <code>install.sh</code> installs it with one click.</p></li>
+      <li><h4>Free and open source</h4><p>GPL-licensed, on GitHub. No ads, no account, no telemetry.</p></li>
+    </ul>
   </div>
+</section>
+
+<section id="light" class="block">
+  <h2>Light on your machine</h2>
+  <p class="intro">Looting Glass spends nearly all its time waiting in the tray while you play, so it keeps out of the way: native code, settings and other windows that are only built when you first open them, and on Linux windows drawn on the CPU instead of holding GPU memory.</p>
+  <table class="numbers">
+    <thead><tr><th></th><th>Linux (KDE Plasma)</th><th>Windows</th></tr></thead>
+    <tbody>
+      <tr><td>Own memory while it waits in the tray</td><td>39 MB</td><td>49 MB</td></tr>
+      <tr><td>Own memory with the overlay open</td><td>48 MB</td><td>81 MB</td></tr>
+      <tr><td>From the copied item to the overlay on screen</td><td>9 ms</td><td>68 ms</td></tr>
+      <tr><td>Start-up</td><td>61 ms</td><td>133 ms</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Measured while 0.11 was built: release build, default settings, from inside the app with <code>dev/measure.py</code>, median of 3–5 runs. Windows ran on GitHub's build server, which has no graphics card. The runs used canned trade replies: with real ones, the trade site's list of stats adds 10–20 MB once the first price check loads it. The overlay time is to its first frame, from the item text in hand: copying it from the game and waiting for the trade site's answer come on top. <a href="docs/development.html#measuring-memory-and-speed">How it's measured</a></p>
 </section>
 
 <section id="install" class="block">
