@@ -88,29 +88,71 @@ h3.sub { font-size: 19px; margin: 36px 0 10px; }
 .note { color: var(--muted); max-width: 760px; margin-top: 32px; }
 
 /* Screenshots: a drop shadow and a faint accent glow lift them off the page. */
-.shots img, .shots-wide img, .steps img {
+.shots img, .steps img {
   border-radius: 10px;
   box-shadow: 0 0 0 1px rgba(179, 147, 208, 0.18), 0 18px 48px rgba(0, 0, 0, 0.65), 0 0 60px rgba(136, 89, 164, 0.12);
 }
-.shots-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 28px; }
-.group {
-  margin: 0; padding: 20px; border-radius: 14px;
-  background: radial-gradient(ellipse at 50% 30%, rgba(136, 89, 164, 0.10), transparent 70%), #111118;
-  border: 1px solid var(--line);
+/* A feature's screenshot, on a dark panel with a faint glow behind it. */
+.shots {
+  padding: 20px; border-radius: 14px; border: 1px solid var(--line);
+  background: radial-gradient(ellipse at 50% 30%, rgba(136, 89, 164, 0.12), transparent 70%), #111118;
 }
-.group figcaption { font-weight: 700; margin-bottom: 16px; text-align: center; }
-.shots { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
-.shots-wide { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 28px; margin-top: 48px; }
-.shots-wide img { flex: 0 1 auto; width: auto; max-height: 300px; }
-/* The overlay is a tall, narrow window: at the row's height it would be a sliver. */
-.shots-wide img.tall { max-height: 640px; }
+/* The overlay is a tall, narrow window: at the column's full width it would run off the screen. */
+.shots.tall img { max-height: 720px; width: auto; margin: 0 auto; }
+
+/* The home page's measured numbers under the hero: the .stats cards, four across and centred.
+   Qualified with .stats so they win over its rules, which come later in this file. */
+.stats.proof { max-width: 960px; margin: 0 auto; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.stats.proof li {
+  padding: 18px 18px 16px; text-align: center;
+  background: radial-gradient(ellipse at 50% 0%, rgba(136, 89, 164, 0.16), transparent 75%), var(--window);
+}
+.stats.proof strong { font-size: 30px; line-height: 1.1; letter-spacing: -0.02em; color: var(--text); }
+.stats.proof span { display: block; margin-top: 6px; font-size: 14px; line-height: 1.4; }
+.proof-note { text-align: center; color: var(--muted); font-size: 13px; margin: 12px 0 0; }
+
+/* One feature per row, its text beside its screenshot, sides alternating down the page. */
+.feature {
+  display: grid; grid-template-columns: 5fr 6fr; gap: 48px; align-items: start;
+  padding: 48px 0; border-top: 1px solid var(--line);
+}
+.feature:first-of-type { border-top: 0; padding-top: 8px; }
+.feature:nth-of-type(even) { grid-template-columns: 6fr 5fr; }
+.feature:nth-of-type(even) .feature-text { order: 2; }
+.feature h3 { font-size: 26px; letter-spacing: -0.01em; margin-bottom: 14px; }
+.feature p { color: var(--muted); font-size: 17px; }
+.feature ul { margin: 16px 0 0; padding: 0; list-style: none; }
+.feature li { position: relative; padding-left: 20px; margin-bottom: 10px; color: var(--muted); font-size: 15px; }
+.feature li::before { content: ""; position: absolute; left: 0; top: 9px; width: 8px; height: 8px; border-radius: 2px; background: var(--accent); }
+.feature li strong { color: var(--text); font-weight: 600; }
+.tag-new { border-color: rgba(136, 89, 164, 0.6); background: var(--accent-soft); color: var(--link); }
+.more { margin-top: 8px; padding-top: 48px; border-top: 1px solid var(--line); }
+.more h3 { font-size: 22px; margin-bottom: 24px; }
+
+.numbers { margin-top: 8px; }
+.numbers td:not(:first-child), .numbers th:not(:first-child) { text-align: right; white-space: nowrap; }
+.numbers td:not(:first-child) { font-weight: 600; }
+
+@media (max-width: 860px) {
+  .stats.proof { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .feature, .feature:nth-of-type(even) { grid-template-columns: 1fr; gap: 24px; padding: 36px 0; }
+  .feature:nth-of-type(even) .feature-text { order: 0; }
+}
+
+/* Too narrow for two cards side by side: one per row, the number beside what it means. */
+@media (max-width: 480px) {
+  .stats.proof { grid-template-columns: 1fr; gap: 10px; }
+  .stats.proof li { display: grid; grid-template-columns: 7.5em 1fr; gap: 14px; align-items: center; padding: 14px 16px; text-align: left; }
+  .stats.proof strong { font-size: 22px; }
+  .stats.proof span { margin-top: 0; }
+}
 
 .features {
   list-style: none; padding: 0; margin: 0;
   display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px 32px;
 }
-.features h3 { font-size: 17px; margin-bottom: 4px; }
-.features h3::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 10px; border-radius: 2px; background: var(--accent); vertical-align: 2px; }
+.features h4 { font-size: 17px; margin-bottom: 4px; }
+.features h4::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 10px; border-radius: 2px; background: var(--accent); vertical-align: 2px; }
 .features p { margin: 0; color: var(--muted); font-size: 15px; }
 
 /* Install cards */
@@ -183,16 +225,14 @@ footer p { margin: 4px 0; }
 }
 @media (max-width: 600px) {
   .hero { padding-top: 44px; }
-  .shots-pair { grid-template-columns: 1fr; }
-  .group { padding: 14px; }
-  .shots { gap: 10px; }
+  .shots { padding: 14px; }
   .card { padding: 18px 16px 6px 20px; }
 }
 
 /* Lightbox (lightbox.js): screenshots open full size over a dimmed page. */
-.shots img, .shots-wide img, .steps img, .doc img { cursor: zoom-in; transition: transform 0.15s, box-shadow 0.15s; }
-.shots img:hover, .shots-wide img:hover, .steps img:hover, .doc img:hover { transform: translateY(-2px); }
-.shots img:focus-visible, .shots-wide img:focus-visible, .steps img:focus-visible, .doc img:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+.shots img, .steps img, .doc img { cursor: zoom-in; transition: transform 0.15s, box-shadow 0.15s; }
+.shots img:hover, .steps img:hover, .doc img:hover { transform: translateY(-2px); }
+.shots img:focus-visible, .steps img:focus-visible, .doc img:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
 
 .lightbox {
   width: 100vw; height: 100vh; max-width: none; max-height: none; margin: 0; padding: 0;
