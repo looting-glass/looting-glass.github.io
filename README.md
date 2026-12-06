@@ -10,7 +10,7 @@ The website for Looting Glass, the Path of Exile price checker:
 - `style.css`: colours from the app's KDE look
 
 Screenshots and the icon live in the app repos. `scripts/fetch-images.sh` downloads them into
-`img/` (git-ignored). `scripts/build.py` builds the site into `_site/` (git-ignored), adding the
+`img/` (git-ignored), the desktop's from its latest release. `scripts/build.py` builds the site into `_site/` (git-ignored), adding the
 changelog, pointing the download buttons at the latest release's files and rendering the docs.
 It needs Python-Markdown (`pip install -r scripts/requirements.txt`). Preview locally with:
 
@@ -23,5 +23,5 @@ that aren't released yet, build from your checkout of the desktop repo:
 `LOOTINGGLASS_DOCS=../desktop/docs scripts/build.py`. The docs renderer's tests run with
 `python3 -m unittest discover scripts`.
 
-Pushing to `main` deploys the site; a daily run picks up new screenshots and releases from the app
-repos. Start a run by hand (`gh workflow run Pages`) to show a new release right away.
+Pushing to `main` deploys the site; a daily run picks up new releases and Android screenshots from
+the app repos. Start a run by hand (`gh workflow run Pages`) to show a new release right away.

@@ -53,5 +53,7 @@ logos, and no ads or paid offers. The app repos' `AGENTS.md` (*GGG's rules*) has
 ## Looks
 
 Colours come from the app's KDE look (top of `style.css`); keep to them, with the purple accent
-for highlights. Screenshots are the app repos' `docs/screenshots`, fetched at deploy time; change
-them there, not here.
+for highlights. Screenshots are the app repos' `docs/screenshots`, fetched at deploy time (the
+desktop's from its latest release, like the docs); change them there, not here. A section that
+shows a desktop screenshot the latest release doesn't have yet fails the deploy, so it waits for
+that release.
