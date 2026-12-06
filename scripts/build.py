@@ -10,9 +10,10 @@
   source they link to the latest release page, with the file named by its suffix:
   `href="…" data-asset="windows-x64.zip"`. An empty `<span data-size="…">` gets that file's size
   and an empty `<span data-version>` the version.
-- docs/: the desktop app's user guide, rendered by docs.py, with its pages listed on index.html
-  (`<!-- docs -->`) and in sitemap.xml (`<!-- docs -->`, dated by each page's last commit there).
-  Set LOOTINGGLASS_DOCS=../desktop/docs to build from a local checkout instead.
+- docs/: the desktop app's user guide as of its latest release, rendered by docs.py, with its
+  pages listed on index.html (`<!-- docs -->`) and in sitemap.xml (`<!-- docs -->`, dated by each
+  page's last commit in that release). Set LOOTINGGLASS_DOCS=../desktop/docs to build from a
+  local checkout instead.
 
 Run scripts/fetch-images.sh first. Set GITHUB_TOKEN to avoid the API's anonymous rate limit.
 """
@@ -57,10 +58,10 @@ def releases(repo):
     return [x for x in rels if not x["draft"] and not x["prerelease"]]
 
 
-def last_commit(repo, path):
-    """Day of the last commit to `path` in `repo` (the deploy's checkout is shallow, so ask the
-    API rather than git)."""
-    commits = api(f"repos/{repo}/commits?path={path}&per_page=1")
+def last_commit(repo, path, ref="main"):
+    """Day of the last commit to `path` in `repo` at `ref` (the deploy's checkout is shallow, so
+    ask the API rather than git)."""
+    commits = api(f"repos/{repo}/commits?path={path}&sha={ref}&per_page=1")
     return commits[0]["commit"]["committer"]["date"][:10] if commits else None
 
 
@@ -87,10 +88,10 @@ def sitemap_dates(text, released):
     return re.sub(r"<url>.*?</url>", fill, text, flags=re.S)
 
 
-def doc_dates(guide):
-    """Day of each docs page's last commit in the desktop repo; none when the API fails."""
+def doc_dates(guide, ref):
+    """Day of each docs page's last commit in the desktop repo at `ref`; none when the API fails."""
     try:
-        return {p.source: last_commit(docs.REPO, f"docs/{p.source}") for p in guide}
+        return {p.source: last_commit(docs.REPO, f"docs/{p.source}", ref) for p in guide}
     except OSError as e:
         print(f"warning: no lastmod for the docs: {e}", file=sys.stderr)
         return {}
@@ -166,20 +167,22 @@ for f in FILES:
     (shutil.copytree if (ROOT / f).is_dir() else shutil.copy)(ROOT / f, OUT / f)
 
 released = {}  # page -> day of its app's latest release
+docs_ref = "main"  # the desktop release the docs are rendered from; main until there is one
 for name, repo in REPOS.items():
     rels = releases(repo)
     page = OUT / PAGES[name]
     text = page.read_text().replace("<!-- releases -->", changelog(rels))
     if name == "desktop" and rels:
         text = downloads(text, rels[0])
+        docs_ref = rels[0]["tag_name"]
     page.write_text(text)
     if rels:
         released[PAGES[name]] = rels[0]["published_at"][:10]
 
-guide = docs.build(OUT / "docs", ROOT / "doc.html", docs.reader())
+guide = docs.build(OUT / "docs", ROOT / "doc.html", docs.reader(docs_ref), docs_ref)
 index = OUT / PAGES["desktop"]
 index.write_text(index.read_text().replace("<!-- docs -->", docs.overview(guide, "docs/")))
 
 sitemap = OUT / "sitemap.xml"
 text = sitemap_dates(sitemap.read_text(), released)
-sitemap.write_text(text.replace("<!-- docs -->", docs.sitemap(guide, doc_dates(guide))))
+sitemap.write_text(text.replace("<!-- docs -->", docs.sitemap(guide, doc_dates(guide, docs_ref))))

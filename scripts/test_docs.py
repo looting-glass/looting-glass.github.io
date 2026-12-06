@@ -52,16 +52,17 @@ class Relink(unittest.TestCase):
     ANCHORS = {"README.md": set(), "usage.md": {"map-check"}}
 
     def relink(self, body):
-        return docs.relink(body, "README.md", self.URLS, self.ANCHORS)
+        return docs.relink(body, "README.md", self.URLS, self.ANCHORS, "v1.2.0")
 
     def test_points_page_links_at_rendered_pages(self):
         body, _, warnings = self.relink('<a href="usage.md#map-check">')
         self.assertEqual(body, '<a href="usage.html#map-check">')
         self.assertEqual(warnings, [])
 
-    def test_points_repo_links_at_github(self):
+    def test_points_repo_links_at_github_at_the_ref(self):
         body, images, _ = self.relink('<a href="../AGENTS.md"><img src="../data/icon.svg">')
-        self.assertEqual(body, f'<a href="{docs.BLOB}AGENTS.md"><img src="{docs.RAW}data/icon.svg">')
+        self.assertEqual(body, '<a href="https://github.com/looting-glass/desktop/blob/v1.2.0/AGENTS.md">'
+                               '<img src="https://raw.githubusercontent.com/looting-glass/desktop/v1.2.0/data/icon.svg">')
         self.assertEqual(images, [])
 
     def test_keeps_images_in_docs_and_lists_them(self):

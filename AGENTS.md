@@ -38,8 +38,9 @@ is the docs pages' template, so it isn't listed.
 The desktop app's documentation lives in its repo's `docs/`, next to the code, and is the only
 copy: `scripts/docs.py` renders it at deploy time, in the order `docs/README.md` lists the pages,
 and fills in the Documentation section of `index.html` and the docs' `sitemap.xml` entries from
-the same list. Don't write user-guide content into `index.html`; change the page in the desktop
-repo and start a Pages run. After a run, check that `/docs/` lists every page and that the deploy
+the same list. It renders the docs as of the latest desktop release, so they describe what
+players can install: a docs change on the desktop repo's `main` reaches the site with the next
+release. Don't write user-guide content into `index.html`; change the page in the desktop repo. After a run, check that `/docs/` lists every page and that the deploy
 log has no "warning:" lines about links.
 
 ## Not GGG

@@ -2,8 +2,8 @@ name: Pages
 
 # Publishes the site to https://looting-glass.github.io/. Screenshots and the icon are fetched
 # from the desktop and android repos at deploy time; the changelog and the download links come
-# from their releases, and the docs pages from the desktop repo's docs/. The daily run picks up
-# new screenshots, docs and releases.
+# from their releases, and the docs pages from the desktop repo's docs/ at its latest release. The
+# daily run picks up new screenshots and releases.
 on:
   workflow_dispatch:
   push:

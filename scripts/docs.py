@@ -6,8 +6,9 @@ pages' sitemap entries. Each page is rendered into doc.html. Links between pages
 rendered pages, links elsewhere in the repo point at GitHub, and the images a page shows are
 copied next to it.
 
-The pages come from the desktop repo's main branch, or from a local docs/ folder when
-LOOTINGGLASS_DOCS is set, to preview docs that aren't merged yet.
+The pages come from the desktop repo at a ref, the latest release's tag, so the site documents
+the version players can install rather than unreleased work on main. Set LOOTINGGLASS_DOCS to a
+local docs/ folder to preview docs that aren't released yet.
 """
 import html
 import os
@@ -22,8 +23,6 @@ from string import Template
 import markdown
 
 REPO = "looting-glass/desktop"
-RAW = f"https://raw.githubusercontent.com/{REPO}/main/"
-BLOB = f"https://github.com/{REPO}/blob/main/"
 SITE = "https://looting-glass.github.io/"
 INDEX = "README.md"
 ENTRY = re.compile(r"^\d+\. \[([^\]]+)\]\(([\w-]+\.md)\): (.+)$", re.M)
@@ -41,6 +40,16 @@ class Page:
     def url(self):
         """The rendered page, relative to docs/."""
         return "./" if self.source == INDEX else self.source.removesuffix(".md") + ".html"
+
+
+def raw(ref):
+    """Where the desktop repo's files at `ref` (a tag or branch) are served from."""
+    return f"https://raw.githubusercontent.com/{REPO}/{ref}/"
+
+
+def blob(ref):
+    """Where the desktop repo's files at `ref` are shown on GitHub."""
+    return f"https://github.com/{REPO}/blob/{ref}/"
 
 
 def pages(index):
@@ -69,11 +78,12 @@ def render(text):
     return body, title, headings
 
 
-def relink(body, source, urls, anchors):
+def relink(body, source, urls, anchors, ref):
     """Points the page's links where they work on the site. Returns the new body, the images it
     shows (paths under docs/) and warnings about links to unlisted pages or missing headings.
 
-    `urls` maps each listed page's file to its rendered URL, `anchors` to its heading ids."""
+    `urls` maps each listed page's file to its rendered URL, `anchors` to its heading ids. Links
+    elsewhere in the repo point at its files at `ref`."""
     images, warnings = [], []
 
     def fix(m):
@@ -93,7 +103,7 @@ def relink(body, source, urls, anchors):
             images.append(target)
             return m.group(0)
         repo_path = posixpath.normpath(f"docs/{path}")
-        return f'{attr}="{(RAW if attr == "src" else BLOB) + repo_path}{anchor}"'
+        return f'{attr}="{(raw if attr == "src" else blob)(ref) + repo_path}{anchor}"'
 
     return LINK.sub(fix, body), images, warnings
 
@@ -131,20 +141,20 @@ def sitemap(guide, dates):
     return "\n".join(out)
 
 
-def reader():
-    """read(path) for a file under docs/: from LOOTINGGLASS_DOCS if set, else from GitHub."""
+def reader(ref):
+    """read(path) for a file under docs/: from LOOTINGGLASS_DOCS if set, else from GitHub at `ref`."""
     if local := os.environ.get("LOOTINGGLASS_DOCS"):
         return lambda path: (Path(local) / path).read_bytes()
 
     def fetch(path):
-        with urllib.request.urlopen(f"{RAW}docs/{path}", timeout=30) as r:
+        with urllib.request.urlopen(f"{raw(ref)}docs/{path}", timeout=30) as r:
             return r.read()
     return fetch
 
 
-def build(out, template, read):
+def build(out, template, read, ref):
     """Renders every listed page into `out` with `template`, and copies the images they show.
-    Returns the pages, in order."""
+    Links outside docs/ point at the desktop repo at `ref`. Returns the pages, in order."""
     index = read(INDEX).decode()
     guide = pages(index)
     # The overview's list of pages is shown as cards instead, added after rendering.
@@ -156,7 +166,7 @@ def build(out, template, read):
     out.mkdir(parents=True)
     for p in guide:
         body, title, headings = rendered[p.source]
-        body, images, warnings = relink(body, p.source, urls, anchors)
+        body, images, warnings = relink(body, p.source, urls, anchors, ref)
         if p.source == INDEX:
             body += "\n" + overview(guide, "")
         for w in warnings:
@@ -167,5 +177,5 @@ def build(out, template, read):
         contents = sidebar(guide, p, headings)
         (out / ("index.html" if p.source == INDEX else p.url)).write_text(layout.substitute(
             title=title, description=html.escape((p.blurb or title).replace("`", "")),
-            contents=contents, body=body, source=f"{BLOB}docs/{p.source}"))
+            contents=contents, body=body, source=f"{blob(ref)}docs/{p.source}"))
     return guide
