@@ -241,11 +241,13 @@ makepkg -si</code></pre>
 
     <article class="card">
       <h3>From source</h3>
-      <p>Needs Rust (edition 2024), a C++ compiler and the Qt packages above, plus <code>qt6-base</code>.</p>
+      <p>Needs Rust (edition 2024), a C++ compiler and the Qt packages above, plus <code>qt6-base</code>.
+        The <code>git checkout</code> line picks the latest release.</p>
       <pre><code>sudo pacman -S --needed rustup qt6-base qt6-declarative \
     layer-shell-qt kirigami qqc2-desktop-style
 git clone https://github.com/looting-glass/desktop.git looting-glass
 cd looting-glass
+git checkout "$(git describe --tags --abbrev=0)"
 ./install.sh</code></pre>
     </article>
   </div>
