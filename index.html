@@ -67,12 +67,12 @@
 </section>
 
 <ul class="stats proof" aria-label="At a glance">
-  <li><strong>39 MB</strong><span>of its own memory while it waits in the tray</span></li>
+  <li><strong>63 MB</strong><span>of its own memory while it waits in the tray</span></li>
   <li><strong>9 ms</strong><span>from the copied item to the overlay on your screen</span></li>
   <li><strong>Linux + Windows</strong><span>a native app on both, not a web page in a box</span></li>
   <li><strong>PoE 1 + 2</strong><span>one app, each game with its own league</span></li>
 </ul>
-<p class="proof-note">Measured on Linux (KDE Plasma) while 0.11 was built. <a href="#light">How, and the Windows numbers</a></p>
+<p class="proof-note">Measured on Linux (KDE Plasma) while 0.12.1 was built. <a href="#light">How, and the Windows numbers</a></p>
 
 <section id="features" class="block">
   <h2>Features</h2>
@@ -186,13 +186,13 @@
   <table class="numbers">
     <thead><tr><th></th><th>Linux (KDE Plasma)</th><th>Windows</th></tr></thead>
     <tbody>
-      <tr><td>Own memory while it waits in the tray</td><td>39 MB</td><td>49 MB</td></tr>
-      <tr><td>Own memory with the overlay open</td><td>48 MB</td><td>81 MB</td></tr>
-      <tr><td>From the copied item to the overlay on screen</td><td>9 ms</td><td>68 ms</td></tr>
-      <tr><td>Start-up</td><td>61 ms</td><td>133 ms</td></tr>
+      <tr><td>Own memory while it waits in the tray</td><td>63 MB</td><td>31 MB</td></tr>
+      <tr><td>Own memory with the overlay open</td><td>71 MB</td><td>64 MB</td></tr>
+      <tr><td>From the copied item to the overlay on screen</td><td>9 ms</td><td>55 ms</td></tr>
+      <tr><td>Start-up</td><td>76 ms</td><td>147 ms</td></tr>
     </tbody>
   </table>
-  <p class="note">Measured while 0.11 was built: release build, default settings, from inside the app with <code>dev/measure.py</code>, median of 3–5 runs. Windows ran on GitHub's build server, which has no graphics card. The runs used canned trade replies: with real ones, the trade site's list of stats adds 10–20 MB once the first price check loads it. The overlay time is to its first frame, from the item text in hand: copying it from the game and waiting for the trade site's answer come on top. <a href="docs/development.html#measuring-memory-and-speed">How it's measured</a></p>
+  <p class="note">Measured while 0.12.1 was built: release build, default settings, from inside the app with <code>dev/measure.py</code>, median of 3–5 runs. Windows ran on GitHub's build server, which has no graphics card. The runs used canned trade replies: with real ones, the trade site's list of stats adds 10–20 MB once the first price check loads it. The overlay time is to its first frame, from the item text in hand: copying it from the game and waiting for the trade site's answer come on top. <a href="docs/development.html#measuring-memory-and-speed">How it's measured</a></p>
 </section>
 
 <section id="install" class="block">
