@@ -11,7 +11,7 @@ desktop=$(curl -fsSLI --retry 3 --retry-all-errors -o /dev/null -w '%{url_effect
   https://github.com/looting-glass/desktop/releases/latest)
 desktop=${desktop##*/}
 mkdir -p img/desktop img/android
-for f in poe1-currency poe2-rare settings-custom-theme settings-shortcuts manual-check currency-window map-check; do
+for f in poe1-currency poe2-rare item-pane settings-custom-theme settings-shortcuts manual-check currency-window map-check; do
   curl -fsSL --retry 3 --retry-all-errors -o "img/desktop/$f.png" "$raw/desktop/$desktop/docs/screenshots/$f.png"
 done
 for f in item filters listings; do
